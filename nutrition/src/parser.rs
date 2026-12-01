@@ -1,10 +1,17 @@
-use crate::models::ParsedItem;
-
-pub fn parse(text: &str) -> Vec<ParsedItem> {
-    let lower = text.to_lowercase();
-    let words: Vec<&str> = lower
+pub fn tokenize(text: &str) -> Vec<String> {
+    text.to_lowercase()
         .split_whitespace()
-        .map(|w| w.trim_matches(|c: char| !c.is_alphanumeric()))
+        .map(|w| w.trim_matches(|c: char| !c.is_alphanumeric()).to_string())
         .filter(|w| !w.is_empty())
-        .collect();
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn splits_and_cleans() {
+        assert_eq!(tokenize("I ATE 2 Eggs!"), vec!["i", "ate", "2", "eggs"]);
+    }
 }
